@@ -1,11 +1,14 @@
 /* ==========================================================================
    script.js - Leen Alhelal's portfolio
 
-   1. Dark / light mode toggle (the main interactive feature)
-   2. Contact form confirmation message (no backend yet)
+   Contents
+   1. Dark / light mode toggle
+   2. Contact form validation (no backend)
    3. Current year in the footer
-   Assignment 2: project filter, accessibility customization
-   Assignment 3: project detail pop-ups, live weather (Open-Meteo API)
+   4. Project filter
+   5. Accessibility customization ("Make this page yours")
+   6. Project detail pop-ups
+   7. Live weather (Open-Meteo API)
    ========================================================================== */
 
 
@@ -28,49 +31,49 @@ const THEME_STORAGE_KEY = "portfolio-theme";
 
 // Apply a theme ("light" or "dark") to the page
 function applyTheme(theme) {
-  htmlElement.setAttribute("data-theme", theme);
+    htmlElement.setAttribute("data-theme", theme);
 
-  // The button text describes what will happen when it is clicked
-  if (theme === "dark") {
-    themeToggleButton.textContent = "Switch to light mode";
-  } else {
-    themeToggleButton.textContent = "Switch to dark mode";
-  }
+    // The button text describes what will happen when it is clicked
+    if (theme === "dark") {
+        themeToggleButton.textContent = "Switch to light mode";
+    } else {
+        themeToggleButton.textContent = "Switch to dark mode";
+    }
 }
 
 // Work out which theme to start with
 function getInitialTheme() {
-  let savedTheme = null;
+    let savedTheme = null;
 
-  // try/catch: some browsers block localStorage, and we don't want the page to break
-  try {
-    savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-  } catch (error) {
-    savedTheme = null;
-  }
+    // try/catch: some browsers block localStorage, and we don't want the page to break
+    try {
+        savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    } catch (error) {
+        savedTheme = null;
+    }
 
-  // 1st choice: the theme the visitor picked last time
-  if (savedTheme === "light" || savedTheme === "dark") {
-    return savedTheme;
-  }
+    // 1st choice: the theme the visitor picked last time
+    if (savedTheme === "light" || savedTheme === "dark") {
+        return savedTheme;
+    }
 
-  // 2nd choice: the theme their device prefers (e.g. dark mode turned on in their system)
-  const devicePrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  return devicePrefersDark ? "dark" : "light";
+    // 2nd choice: the theme their device prefers (e.g. dark mode turned on in their system)
+    const devicePrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return devicePrefersDark ? "dark" : "light";
 }
 
 // When the button is clicked: switch theme and remember the choice
 themeToggleButton.addEventListener("click", function () {
-  const currentTheme = htmlElement.getAttribute("data-theme");
-  const newTheme = currentTheme === "dark" ? "light" : "dark";
+    const currentTheme = htmlElement.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-  applyTheme(newTheme);
+    applyTheme(newTheme);
 
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-  } catch (error) {
-    // If saving fails, the theme still changes for this visit. Nothing else to do.
-  }
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, newTheme);
+    } catch (error) {
+        // If saving fails, the theme still changes for this visit. Nothing else to do.
+    }
 });
 
 // Set the starting theme as soon as the page loads
@@ -78,7 +81,7 @@ applyTheme(getInitialTheme());
 
 
 /* --------------------------------------------------------------------------
-   2. CONTACT FORM (validation updated in Assignment 3)
+   2. CONTACT FORM VALIDATION
 
    There is no backend, so nothing is really sent.
    Steps when the visitor clicks "Send message":
@@ -100,118 +103,118 @@ const MESSAGE_MAX_LENGTH = 1000;
 // Each check function returns an error message, or "" (empty) if the value is fine.
 
 function checkName(value) {
-  const name = value.trim();   // trim() removes spaces at the start and end
+    const name = value.trim();   // trim() removes spaces at the start and end
 
-  if (name === "") {
-    return "Please enter your name.";
-  }
+    if (name === "") {
+        return "Please enter your name.";
+    }
 
-  if (name.length < 2) {
-    return "Your name must be at least 2 characters.";
-  }
+    if (name.length < 2) {
+        return "Your name must be at least 2 characters.";
+    }
 
-  // \p{L} means "any letter in any language", so Arabic names work too.
-  if (!/^[\p{L}\s'-]+$/u.test(name)) {
-    return "Your name can only contain letters, spaces, hyphens (-) and apostrophes (').";
-  }
+    // \p{L} means "any letter in any language", so Arabic names work too.
+    if (!/^[\p{L}\s'-]+$/u.test(name)) {
+        return "Your name can only contain letters, spaces, hyphens (-) and apostrophes (').";
+    }
 
-  return "";
+    return "";
 }
 
 function checkEmail(value) {
-  const email = value.trim();
+    const email = value.trim();
 
-  if (email === "") {
-    return "Please enter your email address.";
-  }
+    if (email === "") {
+        return "Please enter your email address.";
+    }
 
-  // Something @ something . at least 2 letters, with no spaces (e.g. name@example.com)
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return "This email doesn't look right. Use a format like name@example.com.";
-  }
+    // Something @ something . at least 2 letters, with no spaces (e.g. name@example.com)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return "This email doesn't look right. Use a format like name@example.com.";
+    }
 
-  return "";
+    return "";
 }
 
 function checkMessage(value) {
-  const message = value.trim();
+    const message = value.trim();
 
-  if (message === "") {
-    return "Please write a message.";
-  }
+    if (message === "") {
+        return "Please write a message.";
+    }
 
-  if (message.length < MESSAGE_MIN_LENGTH) {
-    return `Your message must be at least ${MESSAGE_MIN_LENGTH} characters (currently ${message.length}).`;
-  }
+    if (message.length < MESSAGE_MIN_LENGTH) {
+        return `Your message must be at least ${MESSAGE_MIN_LENGTH} characters (currently ${message.length}).`;
+    }
 
-  if (message.length > MESSAGE_MAX_LENGTH) {
-    return `Your message must be ${MESSAGE_MAX_LENGTH} characters or fewer (currently ${message.length}).`;
-  }
+    if (message.length > MESSAGE_MAX_LENGTH) {
+        return `Your message must be ${MESSAGE_MAX_LENGTH} characters or fewer (currently ${message.length}).`;
+    }
 
-  return "";
+    return "";
 }
 
 // Connects each input to its check function.
 const formFields = [
-  { input: nameInput, check: checkName },
-  { input: emailInput, check: checkEmail },
-  { input: messageInput, check: checkMessage }
+    { input: nameInput, check: checkName },
+    { input: emailInput, check: checkEmail },
+    { input: messageInput, check: checkMessage }
 ];
 
 // Checks one field and shows or clears its error. Returns true if the field is valid.
 function validateField(field) {
-  const errorMessage = field.check(field.input.value);
-  const errorElement = document.getElementById(`${field.input.id}-error`);
+    const errorMessage = field.check(field.input.value);
+    const errorElement = document.getElementById(`${field.input.id}-error`);
 
-  errorElement.textContent = errorMessage;
+    errorElement.textContent = errorMessage;
 
-  // aria-invalid tells screen readers the field has a problem (and our CSS colours it red).
-  if (errorMessage) {
-    field.input.setAttribute("aria-invalid", "true");
-  } else {
-    field.input.removeAttribute("aria-invalid");
-  }
+    // aria-invalid tells screen readers the field has a problem (and our CSS colours it red).
+    if (errorMessage) {
+        field.input.setAttribute("aria-invalid", "true");
+    } else {
+        field.input.removeAttribute("aria-invalid");
+    }
 
-  return errorMessage === "";
+    return errorMessage === "";
 }
 
 formFields.forEach((field) => {
-  // When the visitor leaves a field, check it (so they don't wait until submit).
-  field.input.addEventListener("blur", () => {
-    if (field.input.value.trim() !== "") {
-      validateField(field);
-    }
-  });
+    // When the visitor leaves a field, check it (so they don't wait until submit).
+    field.input.addEventListener("blur", () => {
+        if (field.input.value.trim() !== "") {
+            validateField(field);
+        }
+    });
 
-  // While they type in a field that already has an error, re-check it
-  // so the error disappears as soon as it is fixed.
-  field.input.addEventListener("input", () => {
-    if (field.input.getAttribute("aria-invalid") === "true") {
-      validateField(field);
-    }
-  });
+    // While they type in a field that already has an error, re-check it
+    // so the error disappears as soon as it is fixed.
+    field.input.addEventListener("input", () => {
+        if (field.input.getAttribute("aria-invalid") === "true") {
+            validateField(field);
+        }
+    });
 });
 
 contactForm.addEventListener("submit", function (event) {
-  event.preventDefault();   // stops the normal form behaviour (page reload)
+    event.preventDefault();   // stops the normal form behaviour (page reload)
 
-  // Step 1: check every field (map runs validateField on all of them, even after one fails)
-  const results = formFields.map((field) => validateField(field));
-  const errorCount = results.filter((isValid) => !isValid).length;
+    // Step 1: check every field (map runs validateField on all of them, even after one fails)
+    const results = formFields.map((field) => validateField(field));
+    const errorCount = results.filter((isValid) => !isValid).length;
 
-  // Step 2: if anything failed, explain and move focus to the first wrong field
-  if (errorCount > 0) {
-    formStatus.textContent =
-      `Please fix ${errorCount} ${errorCount === 1 ? "field" : "fields"} before sending.`;
+    // Step 2: if anything failed, explain and move focus to the first wrong field
+    if (errorCount > 0) {
+        formStatus.textContent =
+            `Please fix ${errorCount} ${errorCount === 1 ? "field" : "fields"} before sending.`;
 
-    const firstInvalid = formFields.find((field, index) => !results[index]);
-    firstInvalid.input.focus();
-    return;
-  }
+        const firstInvalid = formFields.find((field, index) => !results[index]);
+        firstInvalid.input.focus();
+        return;
+    }
 
-  // Step 3: everything passed
-  formStatus.textContent = "Thank you! This is a demo form, so your message was not sent anywhere.";
-  contactForm.reset();      // clears the fields
+    // Step 3: everything passed
+    formStatus.textContent = "Thank you! This is a demo form, so your message was not sent anywhere.";
+    contactForm.reset();      // clears the fields
 });
 
 
@@ -223,9 +226,10 @@ contactForm.addEventListener("submit", function (event) {
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
 
-/* ==========================================================================
-   ASSIGNMENT 2: PROJECT FILTER
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   4. PROJECT FILTER
+   Shows only the cards whose data-status matches the selected option.
+   -------------------------------------------------------------------------- */
 
 const projectFilter = document.getElementById("project-filter");
 const projectCards = document.querySelectorAll(".project-card");
@@ -255,6 +259,7 @@ function filterProjects() {
             `${visibleCount} project${visibleCount === 1 ? "" : "s"} shown`;
     }
 
+    // Show the "No projects match" message only when nothing is visible
     if (projectEmpty) {
         projectEmpty.hidden = visibleCount !== 0;
     }
@@ -265,9 +270,12 @@ if (projectFilter) {
     filterProjects();
 }
 
-/* ==========================================================================
-   ASSIGNMENT 2: ACCESSIBILITY CUSTOMIZATION
-   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   5. ACCESSIBILITY CUSTOMIZATION ("Make this page yours")
+   Text size, line spacing, contrast, and content width.
+   Settings are kept in memory (currentSettings) and saved in localStorage.
+   -------------------------------------------------------------------------- */
 
 // Find the controls in the accessibility settings panel.
 const textScale = document.getElementById("text-scale");
@@ -279,11 +287,8 @@ const lineSpacingValue = document.getElementById("line-spacing-value");
 const contrastSetting = document.getElementById("contrast-setting");
 const widthSetting = document.getElementById("width-setting");
 
-const resetAccessibility =
-    document.getElementById("reset-accessibility");
-
-const accessibilityStatus =
-    document.getElementById("accessibility-status");
+const resetAccessibility = document.getElementById("reset-accessibility");
+const accessibilityStatus = document.getElementById("accessibility-status");
 
 // The default preferences used when the page first loads.
 const defaultAccessibilitySettings = {
@@ -296,12 +301,16 @@ const defaultAccessibilitySettings = {
 // A key used to save and retrieve preferences in this browser.
 const accessibilityStorageKey = "leen-portfolio-accessibility";
 
+// The settings currently on the page. Kept in memory so every control
+// updates the same object instead of re-reading localStorage each time.
+let currentSettings = { ...defaultAccessibilitySettings };
+
 function loadAccessibilitySettings() {
     try {
-        const savedSettings =
-            localStorage.getItem(accessibilityStorageKey);
+        const savedSettings = localStorage.getItem(accessibilityStorageKey);
 
         if (savedSettings) {
+            // Saved values replace the defaults; anything missing keeps its default.
             return {
                 ...defaultAccessibilitySettings,
                 ...JSON.parse(savedSettings)
@@ -317,51 +326,27 @@ function loadAccessibilitySettings() {
 
 function saveAccessibilitySettings(settings) {
     try {
-        localStorage.setItem(
-            accessibilityStorageKey,
-            JSON.stringify(settings)
-        );
-
+        localStorage.setItem(accessibilityStorageKey, JSON.stringify(settings));
         return true;
     } catch (error) {
         // The page still works even if preferences cannot be saved.
         console.warn("Could not save accessibility preferences.");
-
         return false;
     }
 }
 
 function applyAccessibilitySettings(settings, announce = false) {
     // Keep values within the ranges offered by the controls.
-    const scale = Math.min(150, Math.max(100,
-        Number(settings.textScale) || 100));
-
-    const spacing = Math.min(2.2, Math.max(1.4,
-        Number(settings.lineSpacing) || 1.6));
-
-    const contrast =
-        settings.contrast === "high" ? "high" : "standard";
-
-    const width =
-        settings.width === "narrow" ? "narrow" : "comfortable";
+    const scale = Math.min(150, Math.max(100, Number(settings.textScale) || 100));
+    const spacing = Math.min(2.2, Math.max(1.4, Number(settings.lineSpacing) || 1.6));
+    const contrast = settings.contrast === "high" ? "high" : "standard";
+    const width = settings.width === "narrow" ? "narrow" : "comfortable";
 
     // Apply the settings through CSS custom properties and attributes.
-    document.documentElement.style.setProperty(
-        "--text-scale",
-        scale / 100
-    );
-
-    document.documentElement.style.setProperty(
-        "--reading-line-height",
-        spacing
-    );
-
-    document.documentElement.dataset.contrast = contrast;
-
-    document.documentElement.style.setProperty(
-        "--max-width",
-        width === "narrow" ? "850px" : "1100px"
-    );
+    htmlElement.style.setProperty("--text-scale", scale / 100);
+    htmlElement.style.setProperty("--reading-line-height", spacing);
+    htmlElement.dataset.contrast = contrast;
+    htmlElement.style.setProperty("--max-width", width === "narrow" ? "850px" : "1100px");
 
     // Update the controls so they reflect the current settings.
     textScale.value = scale;
@@ -373,13 +358,15 @@ function applyAccessibilitySettings(settings, announce = false) {
     contrastSetting.value = contrast;
     widthSetting.value = width;
 
-    // Save the preferences for the visitor's next visit.
-    const saved = saveAccessibilitySettings({
+    // Remember the cleaned-up values and save them for the next visit.
+    currentSettings = {
         textScale: scale,
         lineSpacing: spacing,
         contrast: contrast,
         width: width
-    });
+    };
+
+    const saved = saveAccessibilitySettings(currentSettings);
 
     // Announce feedback when the visitor finishes changing a setting.
     if (announce) {
@@ -389,7 +376,7 @@ function applyAccessibilitySettings(settings, announce = false) {
     }
 }
 
-// Load saved settings when the page opens.
+// Only set up the panel if all its controls exist on the page.
 if (
     textScale &&
     lineSpacing &&
@@ -398,42 +385,29 @@ if (
     resetAccessibility &&
     accessibilityStatus
 ) {
-    const initialSettings = loadAccessibilitySettings();
-
-    applyAccessibilitySettings(initialSettings);
+    // Load saved settings when the page opens (the only time storage is read).
+    applyAccessibilitySettings(loadAccessibilitySettings());
 
     // Apply changes immediately as the visitor moves a slider.
     textScale.addEventListener("input", function () {
-        const settings = loadAccessibilitySettings();
-
-        settings.textScale = Number(textScale.value);
-
-        applyAccessibilitySettings(settings);
+        currentSettings.textScale = Number(textScale.value);
+        applyAccessibilitySettings(currentSettings);
     });
 
     lineSpacing.addEventListener("input", function () {
-        const settings = loadAccessibilitySettings();
-
-        settings.lineSpacing = Number(lineSpacing.value);
-
-        applyAccessibilitySettings(settings);
+        currentSettings.lineSpacing = Number(lineSpacing.value);
+        applyAccessibilitySettings(currentSettings);
     });
 
     // Apply and announce changes when a selection is made.
     contrastSetting.addEventListener("change", function () {
-        const settings = loadAccessibilitySettings();
-
-        settings.contrast = contrastSetting.value;
-
-        applyAccessibilitySettings(settings, true);
+        currentSettings.contrast = contrastSetting.value;
+        applyAccessibilitySettings(currentSettings, true);
     });
 
     widthSetting.addEventListener("change", function () {
-        const settings = loadAccessibilitySettings();
-
-        settings.width = widthSetting.value;
-
-        applyAccessibilitySettings(settings, true);
+        currentSettings.width = widthSetting.value;
+        applyAccessibilitySettings(currentSettings, true);
     });
 
     // Announce the final slider value when the visitor finishes adjusting it.
@@ -449,19 +423,16 @@ if (
 
     // Restore all default settings.
     resetAccessibility.addEventListener("click", function () {
-        applyAccessibilitySettings(
-            defaultAccessibilitySettings,
-            true
-        );
+        applyAccessibilitySettings(defaultAccessibilitySettings, true);
     });
 }
 
 
-/* ==========================================================================
-   ASSIGNMENT 3: PROJECT DETAIL POP-UPS
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   6. PROJECT DETAIL POP-UPS
+   Each "Learn more" button stores the id of its pop-up in data-dialog.
+   -------------------------------------------------------------------------- */
 
-// Each "Learn more" button stores the id of its pop-up in data-dialog.
 const moreButtons = document.querySelectorAll("[data-dialog]");
 
 moreButtons.forEach((button) => {
@@ -496,10 +467,11 @@ document.querySelectorAll(".project-dialog").forEach((dialog) => {
 });
 
 
-/* ==========================================================================
-   ASSIGNMENT 3: LIVE WEATHER (Open-Meteo API)
+/* --------------------------------------------------------------------------
+   7. LIVE WEATHER (Open-Meteo API)
    Shows current Boston conditions and what they mean for blind pedestrians.
-   ========================================================================== */
+   The data is fetched once, the first time the Route Planner pop-up opens.
+   -------------------------------------------------------------------------- */
 
 // URL built with the Open-Meteo docs URL builder (open-meteo.com/en/docs)
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=42.3584&longitude=-71.0598&current=temperature_2m,precipitation,weather_code,wind_speed_10m&timezone=America%2FNew_York";
