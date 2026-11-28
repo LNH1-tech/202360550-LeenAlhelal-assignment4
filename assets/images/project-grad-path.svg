@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-hidden="true">
+    <!-- Background -->
+    <rect width="800" height="500" fill="#e6f2f1"/>
+
+    <!-- Dotted path from start to finish -->
+    <path d="M110 400 C 250 400, 230 260, 380 270 S 560 150, 650 150"
+          fill="none" stroke="#0b6e6e" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="2 22"/>
+
+    <!-- Milestone dots along the path -->
+    <circle cx="110" cy="400" r="18" fill="#0b6e6e"/>
+    <circle cx="290" cy="318" r="14" fill="#ffffff" stroke="#0b6e6e" stroke-width="6"/>
+    <circle cx="470" cy="225" r="14" fill="#ffffff" stroke="#0b6e6e" stroke-width="6"/>
+
+    <!-- Graduation cap at the end of the path -->
+    <g transform="translate(650 130)">
+        <polygon points="0,-40 90,0 0,40 -90,0" fill="#14202b"/>
+        <path d="M-50 18 V55 C -50 75, 50 75, 50 55 V18 L0 40 Z" fill="#14202b"/>
+        <line x1="70" y1="9" x2="70" y2="70" stroke="#f2b33d" stroke-width="5"/>
+        <circle cx="70" cy="74" r="8" fill="#f2b33d"/>
+    </g>
+
+    <!-- Small dashboard card -->
+    <g transform="translate(90 70)">
+        <rect width="230" height="150" rx="16" fill="#ffffff" stroke="#d5dde5" stroke-width="3"/>
+        <rect x="22" y="24" width="120" height="14" rx="7" fill="#0b6e6e"/>
+        <rect x="22" y="56" width="186" height="10" rx="5" fill="#d5dde5"/>
+        <rect x="22" y="78" width="150" height="10" rx="5" fill="#d5dde5"/>
+        <rect x="22" y="110" width="80" height="20" rx="10" fill="#d9f2ee"/>
+    </g>
+</svg>
