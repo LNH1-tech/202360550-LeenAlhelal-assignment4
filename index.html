@@ -28,6 +28,8 @@
             <ul class="nav-list">
                 <li><a class="nav-link" href="#home">Home</a></li>
                 <li><a class="nav-link" href="#about">About</a></li>
+                <li><a class="nav-link" href="#skills">Skills</a></li>
+                <li><a class="nav-link" href="#accessibility-tools">Accessibility</a></li>
                 <li><a class="nav-link" href="#projects">Projects</a></li>
                 <li><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
@@ -80,6 +82,55 @@
         </div>
     </section>
 
+    <!-- ===================== SKILLS ===================== -->
+    <!-- Chips reuse the .interest-list pill style from the About section -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="container">
+            <h2 id="skills-title" class="section-title">Skills</h2>
+            <p class="section-intro">
+                Technologies I have used in my courses and projects.
+            </p>
+
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>Frontend</h3>
+                    <ul class="interest-list">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>React</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Backend and data</h3>
+                    <ul class="interest-list">
+                        <li>Node.js</li>
+                        <li>Express</li>
+                        <li>MongoDB</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Programming</h3>
+                    <ul class="interest-list">
+                        <li>Java</li>
+                        <li>JavaFX</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Tools</h3>
+                    <ul class="interest-list">
+                        <li>Git and GitHub</li>
+                        <li>Figma</li>
+                        <li>IntelliJ / WebStorm</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ===================== ACCESSIBILITY CUSTOMIZATION ===================== -->
     <section id="accessibility-tools" class="section section-alt"
@@ -181,7 +232,7 @@
 
             <p id="project-count" class="project-count"
                role="status" aria-live="polite">
-                Showing 2 of 2 projects.
+                4 projects shown
             </p>
 
             <p id="project-empty" class="project-empty" hidden>
@@ -246,6 +297,58 @@
                     </div>
                 </article>
 
+                <!-- Project 3 -->
+                <article class="project-card" data-status="ongoing">
+                    <img
+                            class="project-image"
+                            src="assets/images/project-grad-path.svg"
+                            alt="Illustration of a dotted path leading to a graduation cap, next to a dashboard card"
+                            width="800"
+                            height="500"
+                            loading="lazy">
+                    <div class="project-body">
+                        <span class="status-badge status-ongoing">Ongoing Team Project</span>
+                        <h3 class="project-title">Grad Path</h3>
+                        <p class="project-description">
+                            A graduate advising platform built by a team of four for SWE 363.
+                            I designed interfaces in Figma and I am building the advisor pages
+                            and student dashboard in React.
+                        </p>
+
+                        <button class="button button-secondary more-button" type="button"
+                                data-dialog="grad-path-dialog"
+                                aria-label="Learn more about Grad Path">
+                            Learn more
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card" data-status="completed">
+                    <img
+                            class="project-image"
+                            src="assets/images/project-treasure-chamber.svg"
+                            alt="Illustration of a grid maze where a path goes around a monster's danger zone to reach a treasure"
+                            width="800"
+                            height="500"
+                            loading="lazy">
+                    <div class="project-body">
+                        <span class="status-badge status-completed">Completed Academic Project</span>
+                        <h3 class="project-title">Treasure Chamber Pathfinder</h3>
+                        <p class="project-description">
+                            A Java program for ICS 202 (Data Structures and Algorithms) that uses
+                            the A* algorithm to find the shortest safe path to a treasure while
+                            avoiding walls and tiles watched by monsters.
+                        </p>
+
+                        <button class="button button-secondary more-button" type="button"
+                                data-dialog="treasure-dialog"
+                                aria-label="Learn more about the Treasure Chamber Pathfinder">
+                            Learn more
+                        </button>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
@@ -305,6 +408,70 @@
                 develop graphical user interfaces using JavaFX, and integrate SQL databases to store and
                 manage data. The project also strengthened my understanding of connecting user interfaces
                 with database operations and building functional desktop applications.</p>
+        </div>
+    </dialog>
+
+    <dialog id="grad-path-dialog" class="project-dialog" aria-labelledby="grad-path-dialog-title">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <h2 id="grad-path-dialog-title">Grad Path</h2>
+                <button class="dialog-close" type="button" aria-label="Close">✕</button>
+            </div>
+
+            <!-- DRAFT: check these two paragraphs and rewrite them in your own words -->
+            <h3>What it is</h3>
+            <p>Grad Path is a graduate advising platform that connects students, advisors, and
+                coordinators. Students can follow their progress, and advisors can keep track of
+                the students they supervise.</p>
+
+            <h3>My role</h3>
+            <p>I designed interfaces in Figma, including the coordinator views. In React, I am
+                building the advisor pages (the advisor directory and profiles, and the advisor
+                portal with its dashboard, students list, annual reports, and warning alerts) and
+                the student dashboard.</p>
+
+            <h3>Technologies</h3>
+            <ul>
+                <li>React</li>
+                <li>Figma</li>
+                <li>Git and GitHub (team of 4, shared repository)</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog id="treasure-dialog" class="project-dialog" aria-labelledby="treasure-dialog-title">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <h2 id="treasure-dialog-title">Treasure Chamber Pathfinder</h2>
+                <button class="dialog-close" type="button" aria-label="Close">✕</button>
+            </div>
+
+            <!-- DRAFT (based on our ICS 202 report): check and rewrite in your own words -->
+            <h3>The problem</h3>
+            <p>A player starts at tile S in a grid-shaped chamber and must reach the treasure at
+                tile E. Walls block the way, and each monster watches every tile within a set
+                distance. The program finds the shortest path that avoids both, or prints
+                "IMPOSSIBLE" if no safe path exists.</p>
+
+            <h3>How it works</h3>
+            <p>The chamber is stored in a 2D character array, and a 2D boolean array marks the
+                tiles monsters are watching. The A* algorithm explores the grid in four directions
+                and scores each tile with g + h, where g is the number of steps taken so far and h
+                is the Manhattan distance to the treasure. It always expands the lowest-scoring
+                safe tile, so the search is guided toward the goal instead of spreading in every
+                direction like Dijkstra's algorithm.</p>
+
+            <h3>What I learned</h3>
+            <p>How to choose a data structure and an algorithm for a problem, and how to compare
+                algorithms by time complexity. This is also the algorithm my Accessibility-Aware
+                Route Planner uses to find barrier-free routes.</p>
+
+            <h3>Technologies</h3>
+            <ul>
+                <li>Java (Main, Location, Monster, and Node classes)</li>
+                <li>A* search with a Manhattan distance heuristic</li>
+                <li>Pair project with a classmate</li>
+            </ul>
         </div>
     </dialog>
 

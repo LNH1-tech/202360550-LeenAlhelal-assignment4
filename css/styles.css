@@ -7,7 +7,7 @@
    3.  Reusable pieces (container, skip link, buttons, sections)
    4.  Header and navigation
    5.  Hero
-   6.  About
+   6.  About and Skills
    7.  Accessibility customization panel
    8.  Projects (filter, cards, status badges)
    9.  Project detail pop-ups
@@ -377,7 +377,7 @@ a:hover {
 
 
 /* --------------------------------------------------------------------------
-   6. ABOUT
+   6. ABOUT AND SKILLS
    -------------------------------------------------------------------------- */
 
 .about-text p {
@@ -405,6 +405,28 @@ a:hover {
     border-radius: 999px;              /* very large radius = pill shape */
     background-color: var(--color-hover-bg);
     font-size: 0.95rem;
+}
+
+/* ---------- Skills ---------- */
+
+/* auto-fit: as many columns as fit (4 on desktop, 2 on tablet, 1 on phone) */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+}
+
+/* Each group is a card; its chips reuse the .interest-list pill style above */
+.skill-group {
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+}
+
+.skill-group h3 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
 }
 
 
