@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <!-- The viewport tag makes the page scale correctly on phones and tablets -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Leen Alhelal, a Software Engineering student and accessibility enthusiast.">
+    <meta name="description"
+          content="Personal portfolio of Leen Alhelal, a Software Engineering student and accessibility enthusiast.">
     <title>Leen Alhelal | Software Engineering Student</title>
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -258,14 +260,19 @@
             </div>
 
             <h3>The problem</h3>
-            <p>Write in your own words: what problem blind pedestrians face.</p>
+            <p>Blind pedestrians in Boston face broken sidewalks, damaged curb ramps, and crossings without signals that a white cane may not detect in time. Mainstream navigation apps make this worse: they prioritize the fastest route, give little accessibility information, and force users to switch between several complex apps to plan a single trip.</p>
 
             <h3>How it works</h3>
-            <p>Write: how your planner picks a route (obstacles, construction, crossings, surfaces).</p>
+            <p>The planner models Boston's sidewalks as a weighted graph, where sidewalk corners are nodes, sidewalk segments and crosswalks are edges, and each edge's weight is its distance. When a segment has an obstacle, such as an uneven surface, construction, or a crossing without signals, the system adds a penalty to its weight. Users choose which barriers to avoid, and those barriers get higher penalties. The A* algorithm then finds the route with the lowest total weight, so it may pick a slightly longer path that avoids barriers.</p>
 
             <h3>Technologies</h3>
             <ul>
-                <li>List the tools/languages you use</li>
+                <li>React Native (JavaScript) for the mobile app, with screen-reader support</li>
+                <li>Node.js and Express for the backend API</li>
+                <li>MongoDB for barrier and sidewalk condition data</li>
+                <li>Python and NetworkX for the weighted graph and A* routing</li>
+                <li>OpenStreetMap for the sidewalk network</li>
+                <li>A weather API (such as the National Weather Service API) for snow conditions</li>
             </ul>
 
             <!-- Live weather demo. Filled in by loadWeather() in js/script.js -->
